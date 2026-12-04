@@ -85,8 +85,6 @@ p { color: var(--muted); }
 .portrait { position: relative; display: grid; place-items: center; isolation: isolate; }
 .portrait::before { content: ""; position: absolute; inset: clamp(.75rem, 2vw, 1.45rem); border: 1px solid var(--warm-line); z-index: -1; }
 .portrait img { width: 39%; }
-.portrait-hero { aspect-ratio: 1 / 1.03; max-height: 31rem; background: var(--navy); }
-.portrait-hero::before { border-color: rgb(185 154 87 / 65%); }
 .portrait-about { aspect-ratio: 5 / 4; background: var(--ivory); }
 .portrait .portrait-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
@@ -171,7 +169,6 @@ p { color: var(--muted); }
 
 @media (max-width: 40rem) {
     .hero-grid, .about-grid, .partners-grid, .faq-grid, .contact-grid, .footer-grid { grid-template-columns: minmax(0, 1fr); }
-    .portrait-hero, .portrait-about { aspect-ratio: 5 / 3; }
     .about-copy { grid-row: 1; }
     .record-grid { width: calc(100% - 1.25rem); }
     .record-grid strong { font-size: clamp(1.25rem, 5vw, 1.65rem); }
@@ -227,28 +224,6 @@ p { color: var(--muted); }
 
 .hero {
     background: radial-gradient(ellipse at 76% 42%, #efe1c9 0%, transparent 55%), var(--ivory);
-}
-.portrait-hero {
-    aspect-ratio: 1.48;
-    max-height: 29rem;
-    overflow: hidden;
-    border-radius: 1.1rem 2.6rem 1.1rem 2.6rem;
-    background:
-        radial-gradient(ellipse at 54% 82%, #48413a, transparent 64%),
-        linear-gradient(155deg, #0a2033, #132a40 55%, #091b2c);
-    box-shadow: 0 20px 38px rgb(10 43 70 / 16%);
-}
-.portrait-hero::before {
-    inset: auto -8% 16% -8%;
-    height: 37%;
-    border: 0;
-    border-top: 1px solid rgb(185 154 87 / 28%);
-    border-radius: 50%;
-    transform: rotate(-13deg);
-}
-.portrait-hero > img:not(.portrait-photo) {
-    width: min(93%, 23rem);
-    mask-image: radial-gradient(ellipse 73% 74% at 50% 53%, #000 53%, transparent 78%);
 }
 .portrait .portrait-photo { border-radius: inherit; }
 
@@ -388,7 +363,6 @@ p { color: var(--muted); }
 }
 
 @media (max-width: 40rem) {
-    .portrait-hero { aspect-ratio: 1.55; }
     .coverage-grid, .client-grid { grid-template-columns: minmax(0, 1fr); }
 }
 
@@ -405,4 +379,31 @@ p { color: var(--muted); }
     :is(.button, .coverage-card, .client-link):is(:hover, :focus-within, :focus-visible) :is(.card-art img, .action-arrow) {
         transform: none;
     }
+}
+
+#hero-3d-canvas {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    min-width: 0;
+    aspect-ratio: 1;
+    max-height: 34rem;
+}
+#hero-3d-canvas canvas {
+    position: absolute;
+    inset: 0;
+    display: block;
+    width: 100%;
+    height: 100%;
+    touch-action: pan-y;
+}
+.hero-3d-fallback {
+    width: min(100%, 328px);
+    border-radius: var(--radius);
+}
+#hero-3d-canvas.is-rendered .hero-3d-fallback,
+#hero-3d-canvas:not(.is-rendered) canvas { visibility: hidden; }
+@media (max-width: 40rem) {
+    #hero-3d-canvas { aspect-ratio: 1.06; }
 }

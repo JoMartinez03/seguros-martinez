@@ -39,14 +39,14 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 - `assets/branding/favicon.svg` y `assets/branding/perfil-whatsapp.svg` con fondo azul marino.
 - `assets/images/` queda reservada para futuras fotografías aprobadas.
 - `assets/illustrations/coverages/` aporta los ocho WebP para las coberturas. `assets/illustrations/clients/` aporta los cuatro WebP para las gestiones de clientes. Cada imagen conserva sus proporciones, reserva espacio y carga de forma diferida.
-- `assets/illustrations/decorative/am-3d-hero.webp` es la ilustración ambiental del inicio. `fondo-azul.webp` y `fondo-textura.webp` aportan texturas a Trayectoria y Sobre mí, respectivamente. Mantener los logos oficiales en la navegación y el pie. Los espacios del inicio y de Sobre mí admiten retratos reales aprobados.
+- `assets/illustrations/decorative/am-3d-hero.webp` es el respaldo de la escena 3D del inicio cuando WebGL o los módulos no están disponibles. `fondo-azul.webp` y `fondo-textura.webp` aportan texturas a Trayectoria y Sobre mí, respectivamente. Mantener los logos oficiales en la navegación y el pie. El espacio de Sobre mí admite un retrato real aprobado.
 - Usar luz ambiental cálida, texturas suaves, relieve y acentos dorados discretos. Respetar `prefers-reduced-motion` y mantener enlaces, contenido y respuestas del acordeón disponibles sin JavaScript.
 
 
 ## Desarrollo
 
 - El sitio es estático. El contenido y los metadatos están en `index.html`, los estilos en `css/style.css` y las interacciones en `js/script.js`.
-- Mantener HTML, CSS y JavaScript sin incorporar dependencias ni migrar a otro framework. Escribir contenido en español de Argentina y guardar los archivos en UTF-8.
+- Mantener HTML, CSS y JavaScript sin migrar a otro framework. La escena del inicio usa Three.js 0.170.0 mediante un importmap de jsDelivr y el módulo `js/hero-3d.js`. Escribir contenido en español de Argentina y guardar los archivos en UTF-8.
 - Revisar `git status` y `git diff` antes de editar. Preservar los cambios ajenos compatibles y evitar operaciones destructivas de Git.
 - Preservar las funciones existentes, incluidos el menú móvil, las anclas, el acordeón de preguntas frecuentes y las llamadas a la acción por WhatsApp. Mantener los destinos de WhatsApp coherentes en HTML y JavaScript.
 - Revisar la sintaxis, los enlaces y los metadatos después de editar. Los commits, pushes y despliegues requieren autorización explícita.
@@ -55,4 +55,4 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 
 - Confirmar el dominio definitivo y completar la URL canónica, `og:url` y la URL del sitio o página en JSON-LD si se incorpora. El dominio `www.tudominio.com.ar` permanece como referencia provisional en `sitemap.xml`. Reemplazarlo, revisar `lastmod` y volver a anunciar el sitemap en `robots.txt` con la URL definitiva.
 - Definir la imagen institucional para vistas previas. La ruta provisional `/img/og-image.jpg` se retiró de los metadatos. Cuando se apruebe el recurso, agregar `og:image` y `twitter:image` con URLs absolutas y evaluar la tarjeta `summary_large_image`.
-- Incorporar los dos retratos reales aprobados en los espacios del inicio y de Sobre mí.
+- Incorporar el retrato real aprobado en Sobre mí.
