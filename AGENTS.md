@@ -22,7 +22,23 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 - Presentar al productor como intermediario entre el asegurado y las compañías aseguradoras autorizadas. Mantener la aclaración legal del pie de página.
 - No inventar información comercial, testimonios, perfiles sociales, horarios ni plazos de respuesta. Usar únicamente canales de contacto confirmados.
 - Evitar el enfoque comercial exclusivo en Añelo, Vaca Muerta o la industria petrolera. El teléfono fijo anterior está fuera de uso.
-- Reservar el rediseño, el logo y las fotografías para una etapa autorizada con recursos definidos.
+- Reservar la integración visual, el rediseño y las fotografías para una etapa autorizada.
+
+## Identidad visual aprobada
+
+- Marca personal de estilo premium, elegante, minimalista e institucional.
+- Paleta de marca — azul marino `#0A2B46`, dorado `#B99A57`, gris perla `#F1F5F9` y blanco `#FFFFFF`.
+- Monograma AM de líneas geométricas finas. Usar los SVG aprobados para conservar la geometría y las proporciones. Evitar escudos, círculos, degradados y adornos. El favicon adapta el grosor del trazo y prescinde de la línea dorada para facilitar la lectura a tamaños pequeños.
+- Usar tipografía sans serif y elegir la variante del logo según el fondo.
+
+### Recursos gráficos
+
+- `assets/branding/logo-principal.svg` para fondo oscuro y `assets/branding/logo-principal-oscuro.svg` para fondo claro. Incluyen nombre, denominación y matrícula.
+- `assets/branding/logo-horizontal.svg` para fondo claro y `assets/branding/logo-horizontal-blanco.svg` para fondo oscuro. Incluyen nombre y denominación.
+- `assets/branding/monograma-am.svg` en azul marino y `assets/branding/monograma-am-blanco.svg` en blanco.
+- `assets/branding/favicon.svg` y `assets/branding/perfil-whatsapp.svg` con fondo azul marino.
+- `assets/images/` queda reservada para futuras fotografías aprobadas.
+
 
 ## Desarrollo
 
