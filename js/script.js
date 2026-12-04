@@ -66,7 +66,9 @@ const questions = document.querySelectorAll('.faq-question');
 
 function setAnswer(question, open) {
     question.setAttribute('aria-expanded', String(open));
-    document.getElementById(question.getAttribute('aria-controls')).hidden = !open;
+    const answer = document.getElementById(question.getAttribute('aria-controls'));
+    answer.setAttribute('aria-hidden', String(!open));
+    answer.inert = !open;
 }
 
 questions.forEach(question => {
@@ -76,3 +78,54 @@ questions.forEach(question => {
         questions.forEach(item => setAnswer(item, item === question && open));
     });
 });
+
+const header = document.querySelector('.site-header');
+const sectionLinks = Array.from(nav.querySelectorAll('a[href^="#"]'), link => ({
+    link,
+    section: document.getElementById(link.hash.slice(1))
+}));
+let activeLink;
+let scrollFrame = 0;
+
+function updateHeader() {
+    scrollFrame = 0;
+    header.classList.toggle('is-scrolled', window.scrollY > 8);
+
+    // Use the closed header height so opening the mobile menu cannot change the active section.
+    const topOffset = header.querySelector('.brand').getBoundingClientRect().bottom + 64;
+    let current = sectionLinks[0].link;
+    for (const { link, section } of sectionLinks) {
+        if (section.getBoundingClientRect().top > topOffset) break;
+        current = link;
+    }
+
+    if (activeLink !== current) {
+        activeLink?.removeAttribute('aria-current');
+        current.setAttribute('aria-current', 'location');
+        activeLink = current;
+    }
+}
+
+function scheduleHeaderUpdate() {
+    if (!scrollFrame) scrollFrame = requestAnimationFrame(updateHeader);
+}
+
+updateHeader();
+window.addEventListener('scroll', scheduleHeaderUpdate, { passive: true });
+window.addEventListener('resize', scheduleHeaderUpdate);
+window.addEventListener('hashchange', scheduleHeaderUpdate);
+
+if ('IntersectionObserver' in window && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    const reveal = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+            if (!entry.isIntersecting) continue;
+            entry.target.classList.add('arriving');
+            reveal.unobserve(entry.target);
+        }
+    }, { threshold: .13 });
+
+    document.querySelectorAll('.coverage-card, .client-link, .about-copy, .contact-details').forEach(element => {
+        element.addEventListener('animationend', () => element.classList.remove('arriving'), { once: true });
+        reveal.observe(element);
+    });
+}

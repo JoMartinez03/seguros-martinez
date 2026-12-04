@@ -38,6 +38,9 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 - `assets/branding/monograma-am.svg` en azul marino y `assets/branding/monograma-am-blanco.svg` en blanco.
 - `assets/branding/favicon.svg` y `assets/branding/perfil-whatsapp.svg` con fondo azul marino.
 - `assets/images/` queda reservada para futuras fotografías aprobadas.
+- `assets/illustrations/coverages/` aporta los ocho WebP para las coberturas. `assets/illustrations/clients/` aporta los cuatro WebP para las gestiones de clientes. Cada imagen conserva sus proporciones, reserva espacio y carga de forma diferida.
+- `assets/illustrations/decorative/am-3d-hero.webp` es la ilustración ambiental del inicio. `fondo-azul.webp` y `fondo-textura.webp` aportan texturas a Trayectoria y Sobre mí, respectivamente. Mantener los logos oficiales en la navegación y el pie. Los espacios del inicio y de Sobre mí admiten retratos reales aprobados.
+- Usar luz ambiental cálida, texturas suaves, relieve y acentos dorados discretos. Respetar `prefers-reduced-motion` y mantener enlaces, contenido y respuestas del acordeón disponibles sin JavaScript.
 
 
 ## Desarrollo
