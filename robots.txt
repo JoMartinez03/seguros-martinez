@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.tudominio.com.ar/sitemap.xml
+# Agregar la URL definitiva del sitemap antes de publicar.

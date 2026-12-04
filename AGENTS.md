@@ -1,0 +1,39 @@
+# AGENTS.md
+
+## Proyecto
+
+Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Productor Asesor de Seguros. El objetivo es presentar su actividad, ofrecer asesoramiento personalizado en toda la Argentina y facilitar el contacto desde Bowen, Mendoza.
+
+## Datos institucionales confirmados
+
+- Nombre y denominación profesional — Adrián Martínez — Productor Asesor de Seguros.
+- Matrícula SSN N.° 100302.
+- WhatsApp +54 9 2625 523009. Usar `5492625523009` en `wa.me`.
+- Correo `omartinezalcaraz@yahoo.com.ar`.
+- Oficina en 25 de Mayo 454, Bowen, Mendoza, Argentina.
+- 40 años de trayectoria familiar en seguros y 10 años de experiencia profesional.
+- Compañías aseguradoras con las que intermedia — Mercantil Andina y Rivadavia Seguros.
+- Alcance nacional.
+- Frase institucional «Donde vayas, allí estaremos».
+
+## Identidad y comunicación
+
+- Usar el nombre completo y la denominación profesional. Evitar «Seguros Martínez» como nombre comercial.
+- Presentar al productor como intermediario entre el asegurado y las compañías aseguradoras autorizadas. Mantener la aclaración legal del pie de página.
+- No inventar información comercial, testimonios, perfiles sociales, horarios ni plazos de respuesta. Usar únicamente canales de contacto confirmados.
+- Evitar el enfoque comercial exclusivo en Añelo, Vaca Muerta o la industria petrolera. El teléfono fijo anterior está fuera de uso.
+- Reservar el rediseño, el logo y las fotografías para una etapa autorizada con recursos definidos.
+
+## Desarrollo
+
+- El sitio es estático. El contenido y los metadatos están en `index.html`, los estilos en `css/style.css` y las interacciones en `js/script.js`.
+- Mantener HTML, CSS y JavaScript sin incorporar dependencias ni migrar a otro framework. Escribir contenido en español de Argentina y guardar los archivos en UTF-8.
+- Revisar `git status` y `git diff` antes de editar. Preservar los cambios ajenos compatibles y evitar operaciones destructivas de Git.
+- Preservar las funciones existentes, incluidos el menú móvil, las anclas, el acordeón de preguntas frecuentes y las llamadas a la acción por WhatsApp. Mantener los destinos de WhatsApp coherentes en HTML y JavaScript.
+- Revisar la sintaxis, los enlaces y los metadatos después de editar. Los commits, pushes y despliegues requieren autorización explícita.
+
+## Pendientes antes del despliegue
+
+- Confirmar el dominio definitivo y completar la URL canónica, `og:url` y la URL del sitio o página en JSON-LD si se incorpora. El dominio `www.tudominio.com.ar` permanece como referencia provisional en `sitemap.xml`. Reemplazarlo, revisar `lastmod` y volver a anunciar el sitemap en `robots.txt` con la URL definitiva.
+- Definir la imagen institucional para vistas previas. La ruta provisional `/img/og-image.jpg` se retiró de los metadatos. Cuando se apruebe el recurso, agregar `og:image` y `twitter:image` con URLs absolutas y evaluar la tarjeta `summary_large_image`.
+- Revisar el fondo remoto existente en `css/style.css` al definir los recursos gráficos definitivos.

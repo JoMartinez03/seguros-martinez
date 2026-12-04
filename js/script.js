@@ -1,4 +1,4 @@
-const WHATSAPP_PHONE = "5492991234567";
+const WHATSAPP_PHONE = "5492625523009";
 const WHATSAPP_MESSAGE = `Hola, quiero solicitar una cotización de seguro.
 
 Tipo de seguro:
