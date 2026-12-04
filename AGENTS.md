@@ -22,14 +22,14 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 - Presentar al productor como intermediario entre el asegurado y las compañías aseguradoras autorizadas. Mantener la aclaración legal del pie de página.
 - No inventar información comercial, testimonios, perfiles sociales, horarios ni plazos de respuesta. Usar únicamente canales de contacto confirmados.
 - Evitar el enfoque comercial exclusivo en Añelo, Vaca Muerta o la industria petrolera. El teléfono fijo anterior está fuera de uso.
-- Reservar la integración visual, el rediseño y las fotografías para una etapa autorizada.
+- Usar fotografías reales aprobadas cuando estén disponibles.
 
 ## Identidad visual aprobada
 
 - Marca personal de estilo premium, elegante, minimalista e institucional.
 - Paleta de marca — azul marino `#0A2B46`, dorado `#B99A57`, gris perla `#F1F5F9` y blanco `#FFFFFF`.
 - Monograma AM de líneas geométricas finas. Usar los SVG aprobados para conservar la geometría y las proporciones. Evitar escudos, círculos, degradados y adornos. El favicon adapta el grosor del trazo y prescinde de la línea dorada para facilitar la lectura a tamaños pequeños.
-- Usar tipografía sans serif y elegir la variante del logo según el fondo.
+- Usar Playfair Display en titulares e Inter en textos, navegación y botones. Elegir la variante del logo según el fondo. El marfil cálido `#F8F7F3` complementa la paleta del sitio.
 
 ### Recursos gráficos
 
@@ -52,4 +52,4 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 
 - Confirmar el dominio definitivo y completar la URL canónica, `og:url` y la URL del sitio o página en JSON-LD si se incorpora. El dominio `www.tudominio.com.ar` permanece como referencia provisional en `sitemap.xml`. Reemplazarlo, revisar `lastmod` y volver a anunciar el sitemap en `robots.txt` con la URL definitiva.
 - Definir la imagen institucional para vistas previas. La ruta provisional `/img/og-image.jpg` se retiró de los metadatos. Cuando se apruebe el recurso, agregar `og:image` y `twitter:image` con URLs absolutas y evaluar la tarjeta `summary_large_image`.
-- Revisar el fondo remoto existente en `css/style.css` al definir los recursos gráficos definitivos.
+- Incorporar los dos retratos reales aprobados en los espacios del inicio y de Sobre mí.

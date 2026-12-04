@@ -41,378 +41,265 @@
         }
     }
     </script>
+    <link rel="icon" href="assets/branding/favicon.svg" type="image/svg+xml">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=Playfair+Display:ital,wght@0,500;1,500&amp;display=swap">
     <link rel="stylesheet" href="css/style.css">
 </head>
 <body>
-
-    <nav class="navbar" id="navbar" role="navigation" aria-label="Menú principal">
-        <div class="container nav-container">
-            <a href="#inicio" class="logo">
-                <span class="logo-main">Adrián Martínez</span>
-                <span class="logo-sub">Productor Asesor de Seguros</span>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+        <div class="container header-inner">
+            <a class="brand" href="#inicio">
+                <img src="assets/branding/logo-horizontal.svg" width="628" height="144" alt="Adrián Martínez — Productor Asesor de Seguros">
             </a>
-            <button class="nav-toggle" id="nav-toggle" aria-label="Abrir o cerrar menú de navegación" aria-expanded="false" aria-controls="nav-links">
-                <span></span>
-                <span></span>
-                <span></span>
+            <button class="menu-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="nav-links" hidden>
+                Menú <span class="menu-icon" aria-hidden="true"></span>
             </button>
-            <ul class="nav-links" id="nav-links">
-                <li><a href="#inicio">Inicio</a></li>
-                <li><a href="#coberturas">Coberturas</a></li>
-                <li><a href="#beneficios">Beneficios</a></li>
-                <li><a href="#faq">Preguntas Frecuentes</a></li>
-                <li><a href="#contacto">Contacto</a></li>
-            </ul>
-        </div>
-    </nav>
-
-    <header id="inicio" class="hero">
-        <div class="hero-bg"></div>
-        <div class="hero-overlay"></div>
-        <div class="container hero-content">
-            <h1>Adrián Martínez <span>— Productor Asesor de Seguros</span></h1>
-            <p class="hero-subtitle">Matrícula SSN N.° 100302. Brindo asesoramiento personalizado en todo el país desde Bowen, Mendoza, con 10 años de experiencia profesional y 40 años de trayectoria familiar en seguros.</p>
-            <p class="hero-subtitle" style="font-style: italic; font-weight: 600; color: var(--accent-orange); margin-top: -1.5rem; margin-bottom: 2.5rem;">«Donde vayas, allí estaremos»</p>
-            <div class="hero-ctas">
-                <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." class="btn btn-whatsapp whatsapp-link" target="_blank" aria-label="Cotizar por WhatsApp">
-                    Solicitar cotización por WhatsApp
-                </a>
-                <a href="#coberturas" class="btn btn-outline">Ver coberturas</a>
-            </div>
-            <div class="hero-trust">
-                <span>Atención en todo el país</span>
-                <span>Gestión remota</span>
-                <span>Asesoramiento personalizado</span>
-            </div>
-        </div>
-        <div class="scroll-indicator" aria-hidden="true">
-            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"></line><polyline points="19 12 12 19 5 12"></polyline></svg>
+            <nav class="site-nav" id="nav-links" aria-label="Menú principal">
+                <ul>
+                    <li><a href="#inicio">Inicio</a></li>
+                    <li><a href="#coberturas">Coberturas</a></li>
+                    <li><a href="#sobre-mi">Sobre mí</a></li>
+                    <li><a href="#clientes">Clientes</a></li>
+                    <li><a href="#contacto">Contacto</a></li>
+                </ul>
+                <a class="whatsapp-link button button-primary header-contact" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quisiera%20hacerte%20una%20consulta%20sobre%20seguros." data-whatsapp="contact" target="_blank" rel="noopener noreferrer">Escribime</a>
+            </nav>
         </div>
     </header>
 
-    <main>
-        <section class="trust-section">
-            <div class="container">
-                <div class="trust-grid">
-                    <div class="trust-item animate-on-scroll">
-                        <div class="trust-number">10</div>
-                        <div class="trust-label">Años de experiencia</div>
-                        <div class="trust-desc">Profesional e independiente</div>
+    <main id="contenido" tabindex="-1">
+        <section class="hero" id="inicio" aria-labelledby="hero-title">
+            <div class="container hero-grid">
+                <div class="hero-copy">
+                    <p class="eyebrow">Asesoramiento personalizado</p>
+                    <h1 id="hero-title">Protegé lo que<br class="hero-break"> más importa.</h1>
+                    <p class="hero-motto">Donde vayas, allí estaremos.</p>
+                    <p class="hero-intro">Asesoramiento personalizado en seguros para personas, familias y empresas. Atención en todo el país, estés donde estés.</p>
+                    <div class="actions">
+                        <a class="whatsapp-link button button-primary" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20asesoramiento%20sobre%20seguros." data-whatsapp="advice" target="_blank" rel="noopener noreferrer">Solicitar asesoramiento</a>
+                        <a class="button button-secondary" href="#coberturas">Conocer coberturas</a>
                     </div>
-                    <div class="trust-item animate-on-scroll">
-                        <div class="trust-number">40</div>
-                        <div class="trust-label">Años de trayectoria</div>
-                        <div class="trust-desc">Familiar en el sector</div>
-                    </div>
-                    <div class="trust-item animate-on-scroll">
-                        <div class="trust-number">Argentina</div>
-                        <div class="trust-label">Gestión remota</div>
-                        <div class="trust-desc">Atención en todo el país</div>
-                    </div>
-                    <div class="trust-item animate-on-scroll">
-                        <div class="trust-number">WhatsApp</div>
-                        <div class="trust-label">Canal de contacto</div>
-                        <div class="trust-desc">Recepción de consultas</div>
-                    </div>
+                    <p class="license">Matrícula SSN N.º 100302</p>
+                </div>
+                <!-- Sustituir el monograma por el retrato real aprobado cuando esté disponible. -->
+                <div class="portrait portrait-hero" aria-hidden="true">
+                    <img src="assets/branding/monograma-am-blanco.svg" width="200" height="110" alt="">
                 </div>
             </div>
         </section>
 
-        <section id="coberturas" class="services">
-            <div class="container">
-                <div class="section-header">
-                    <span class="section-label">Coberturas</span>
-                    <h2 class="section-title">Soluciones para cada necesidad</h2>
-                    <p class="section-subtitle">Asesoramiento para personas, comercios y empresas.</p>
+        <section class="track-record" aria-label="Trayectoria y alcance">
+            <ul class="container record-grid">
+                <li><strong>10 años</strong><span>de experiencia profesional</span></li>
+                <li><strong>40 años</strong><span>de trayectoria familiar</span></li>
+                <li><strong>Todo el país</strong><span>Atención nacional</span></li>
+            </ul>
+        </section>
+
+        <section class="partners" aria-labelledby="partners-title">
+            <div class="container partners-grid">
+                <div>
+                    <h2 id="partners-title">Compañías aseguradoras</h2>
+                    <p>Compañías con las que intermedio.</p>
                 </div>
-                <div class="services-grid">
-                        <div class="card animate-on-scroll">
-                            <div class="card-icon" aria-hidden="true">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 16H9.2C8.5 16 8 15.5 8 14.8V13H16V14.8C16 15.5 15.5 16 14.8 16H14z"/><path d="M18.4 6H16V4H8v2H5.6C4.7 5.7 4 6.8 4 8v6h2v-2h12v2h2V8C20 6.8 19.3 5.7 18.4 6z"/><circle cx="7.5" cy="14.5" r="1.5"/><circle cx="16.5" cy="14.5" r="1.5"/></svg>
-                            </div>
-                            <h3>Autos particulares</h3>
-                            <p>Consultá opciones de cobertura para tu auto y el uso que le das.</p>
-                            <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." target="_blank" rel="noopener noreferrer" class="card-cta whatsapp-link" aria-label="Cotizar seguro de autos particulares por WhatsApp">Cotizar →</a>
-                        </div>
-                    <div class="card animate-on-scroll">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18.375 2.625H5.625v16.5h12.75z"/><path d="M10.125 2.625v16.5"/><path d="M6.75 7.875h3.375"/><path d="M7.875 19.125h6"/><path d="M11.625 13.125h3.375"/><circle cx="13.875" cy="18.375" r="1.125"/></svg>
-                        </div>
+                <ul class="partner-names">
+                    <li>Mercantil Andina</li>
+                    <li>Rivadavia Seguros</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="section coverages" id="coberturas" aria-labelledby="coverages-title">
+            <div class="container">
+                <div class="section-heading">
+                    <h2 id="coverages-title">Coberturas</h2>
+                    <p>Consultá opciones según lo que necesitás proteger.</p>
+                </div>
+                <div class="featured-grid">
+                <article class="coverage-card coverage-feature">
+                    <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 17-1 3m15-3 1 3M3 13l2.5-6h13l2.5 6v4H3zM3 13h18M6 15h1m10 0h1"/></svg>
+                    <div>
+                        <h3>Autos particulares</h3>
+                        <p>Consultá opciones de cobertura para tu auto y el uso que le das.</p>
+                        <a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20una%20nueva%20cotizaci%C3%B3n%20de%20seguro.%0A%0ATipo%20de%20seguro%3A%20Autos%20particulares%0ALocalidad%3A" data-whatsapp="quote" target="_blank" rel="noopener noreferrer" data-coverage="Autos particulares" aria-label="Consultar por WhatsApp sobre Autos particulares">Consultar por WhatsApp</a>
+                    </div>
+                </article>
+                <article class="coverage-card coverage-feature">
+                    <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 5h13v12H2zM15 9h4l3 4v4h-7"/><circle cx="6" cy="18" r="2" fill="var(--icon-bg, white)"/><circle cx="18" cy="18" r="2" fill="var(--icon-bg, white)"/></svg>
+                    <div>
                         <h3>Camionetas y vehículos de trabajo</h3>
                         <p>Consultá opciones de cobertura para camionetas y utilitarios según su uso.</p>
-                        <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." target="_blank" class="card-cta whatsapp-link">Cotizar →</a>
+                        <a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20una%20nueva%20cotizaci%C3%B3n%20de%20seguro.%0A%0ATipo%20de%20seguro%3A%20Camionetas%20y%20veh%C3%ADculos%20de%20trabajo%0ALocalidad%3A" data-whatsapp="quote" target="_blank" rel="noopener noreferrer" data-coverage="Camionetas y vehículos de trabajo" aria-label="Consultar por WhatsApp sobre Camionetas y vehículos de trabajo">Consultar por WhatsApp</a>
                     </div>
-                    <div class="card animate-on-scroll">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        </div>
+                </article>
+                </div>
+                <div class="coverage-grid">
+                <article class="coverage-card">
+                    <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg>
+                    <div>
                         <h3>ART para empresas y empleados</h3>
-                        <p>Orientación sobre la cobertura de riesgos del trabajo según la actividad de tu empresa.</p>
-                        <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." target="_blank" class="card-cta whatsapp-link">Cotizar →</a>
+                        <p>Orientación sobre la cobertura de riesgos del trabajo según tu actividad.</p>
+                        <a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20una%20nueva%20cotizaci%C3%B3n%20de%20seguro.%0A%0ATipo%20de%20seguro%3A%20ART%20para%20empresas%20y%20empleados%0ALocalidad%3A" data-whatsapp="quote" target="_blank" rel="noopener noreferrer" data-coverage="ART para empresas y empleados" aria-label="Consultar por WhatsApp sobre ART para empresas y empleados">Consultar por WhatsApp</a>
                     </div>
-                    <div class="card animate-on-scroll">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21l9-8 9 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2z"/><path d="M9 14l2 2 4-4"/></svg>
-                        </div>
+                </article>
+                <article class="coverage-card">
+                    <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m14 9 5-5a6 6 0 0 0-8 7L3 19l2 2 8-8a6 6 0 0 0 7-8l-5 5z"/></svg>
+                    <div>
                         <h3>Talleres mecánicos</h3>
-                        <p>Seguro integral que protege tu herramienta, instalaciones y stock ante riesgos laborales y patrimoniales.</p>
-                        <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." target="_blank" class="card-cta whatsapp-link">Cotizar →</a>
+                        <p>Asesoramiento sobre opciones para herramientas, instalaciones y existencias.</p>
+                        <a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20una%20nueva%20cotizaci%C3%B3n%20de%20seguro.%0A%0ATipo%20de%20seguro%3A%20Talleres%20mec%C3%A1nicos%0ALocalidad%3A" data-whatsapp="quote" target="_blank" rel="noopener noreferrer" data-coverage="Talleres mecánicos" aria-label="Consultar por WhatsApp sobre Talleres mecánicos">Consultar por WhatsApp</a>
                     </div>
-                    <div class="card animate-on-scroll">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                        </div>
+                </article>
+                <article class="coverage-card">
+                    <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 11v9h16v-9M3 11l2-6h14l2 6ZM9 20v-5h6v5"/></svg>
+                    <div>
                         <h3>Comercios y Pymes</h3>
-                        <p>Consultá opciones de cobertura para tu comercio o pyme frente a robos, incendios y otros daños.</p>
-                        <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." target="_blank" class="card-cta whatsapp-link">Cotizar →</a>
+                        <p>Consultá opciones para tu comercio o pyme frente a robos, incendios y otros daños.</p>
+                        <a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20una%20nueva%20cotizaci%C3%B3n%20de%20seguro.%0A%0ATipo%20de%20seguro%3A%20Comercios%20y%20Pymes%0ALocalidad%3A" data-whatsapp="quote" target="_blank" rel="noopener noreferrer" data-coverage="Comercios y Pymes" aria-label="Consultar por WhatsApp sobre Comercios y Pymes">Consultar por WhatsApp</a>
                     </div>
-                    <div class="card animate-on-scroll">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 7l-4-4-4 4"/></svg>
-                        </div>
+                </article>
+                <article class="coverage-card">
+                    <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V4h8v3M3 12h18m-11 0v3h4v-3"/></svg>
+                    <div>
                         <h3>Contratistas</h3>
-                        <p>Cobertura para maquinaria, obras civiles y responsabilidad civil del contratista frente a terceros.</p>
-                        <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." target="_blank" class="card-cta whatsapp-link">Cotizar →</a>
+                        <p>Consultá opciones para maquinaria, obras civiles y responsabilidad civil.</p>
+                        <a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20una%20nueva%20cotizaci%C3%B3n%20de%20seguro.%0A%0ATipo%20de%20seguro%3A%20Contratistas%0ALocalidad%3A" data-whatsapp="quote" target="_blank" rel="noopener noreferrer" data-coverage="Contratistas" aria-label="Consultar por WhatsApp sobre Contratistas">Consultar por WhatsApp</a>
                     </div>
-                    <div class="card animate-on-scroll">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="3" width="20" height="14" rx="2" ry="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
-                        </div>
+                </article>
+                <article class="coverage-card">
+                    <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 7 9-4 9 4v10l-9 4-9-4zM3 7l9 4 9-4m-9 4v10"/></svg>
+                    <div>
                         <h3>Contenedores habitacionales</h3>
-                        <p>Consultá opciones de cobertura para contenedores de uso habitacional o de trabajo.</p>
-                        <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." target="_blank" class="card-cta whatsapp-link">Cotizar →</a>
+                        <p>Consultá opciones para contenedores de uso habitacional o de trabajo.</p>
+                        <a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20una%20nueva%20cotizaci%C3%B3n%20de%20seguro.%0A%0ATipo%20de%20seguro%3A%20Contenedores%20habitacionales%0ALocalidad%3A" data-whatsapp="quote" target="_blank" rel="noopener noreferrer" data-coverage="Contenedores habitacionales" aria-label="Consultar por WhatsApp sobre Contenedores habitacionales">Consultar por WhatsApp</a>
                     </div>
-                    <div class="card animate-on-scroll">
-                        <div class="card-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><circle cx="12" cy="10" r="3"/></svg>
-                        </div>
+                </article>
+                <article class="coverage-card">
+                    <svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21h16M6 21V3h12v18M9 7h1m4 0h1m-6 4h1m4 0h1m-6 4h1m4 0h1"/></svg>
+                    <div>
                         <h3>Empresas de servicios</h3>
                         <p>Asesoramiento sobre opciones de cobertura según la actividad de tu empresa.</p>
-                        <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." target="_blank" class="card-cta whatsapp-link">Consultar →</a>
+                        <a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20una%20nueva%20cotizaci%C3%B3n%20de%20seguro.%0A%0ATipo%20de%20seguro%3A%20Empresas%20de%20servicios%0ALocalidad%3A" data-whatsapp="quote" target="_blank" rel="noopener noreferrer" data-coverage="Empresas de servicios" aria-label="Consultar por WhatsApp sobre Empresas de servicios">Consultar por WhatsApp</a>
                     </div>
+                </article>
                 </div>
             </div>
         </section>
 
-        <section id="beneficios" class="benefits">
+        <section class="section about" id="sobre-mi" aria-labelledby="about-title">
+            <div class="container about-grid" id="beneficios">
+                <!-- Sustituir el monograma por la segunda fotografía real aprobada. -->
+                <div class="portrait portrait-about" aria-hidden="true">
+                    <img src="assets/branding/monograma-am.svg" width="200" height="110" alt="" loading="lazy">
+                </div>
+                <div class="about-copy">
+                    <p class="eyebrow">Sobre mí</p>
+                    <h2 id="about-title">Una trayectoria construida sobre la confianza.</h2>
+                    <p>Soy Adrián Martínez, Productor Asesor de Seguros independiente. Tengo 10 años de experiencia profesional y formo parte de una trayectoria familiar de 40 años en el sector.</p>
+                    <p>Desde Bowen, Mendoza, asesoro a personas, familias y empresas de todo el país. Te acompaño al evaluar opciones, gestionar tu póliza o consultar por un siniestro.</p>
+                    <a class="text-link" href="#contacto">Conocé mis datos de contacto</a>
+                </div>
+            </div>
+        </section>
+
+        <section class="section clients" id="clientes" aria-labelledby="clients-title">
             <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Cómo te asesoro</h2>
-                    <p class="section-subtitle">Te acompaño al evaluar opciones, gestionar tu póliza y consultar por un siniestro.</p>
+                <div class="section-heading">
+                    <h2 id="clients-title">¿Ya sos cliente?</h2>
+                    <p>Elegí tu gestión para abrir una conversación por WhatsApp.</p>
                 </div>
-                <div class="benefits-grid">
-                    <div class="benefit-item animate-on-scroll">
-                        <div class="benefit-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
-                        <h3>Asesoramiento personalizado</h3>
-                        <p>Reviso tu actividad y tus necesidades para orientarte sobre las opciones de cobertura.</p>
-                    </div>
-                    <div class="benefit-item animate-on-scroll">
-                        <div class="benefit-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
-                        </div>
-                        <h3>Gestión remota</h3>
-                        <p>Podés consultar por la gestión y renovación de tus coberturas a distancia.</p>
-                    </div>
-                    <div class="benefit-item animate-on-scroll">
-                        <div class="benefit-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                        </div>
-                        <h3>Consultas y cotizaciones</h3>
-                        <p>Escribime por WhatsApp para consultar o solicitar una cotización.</p>
-                    </div>
-                    <div class="benefit-item animate-on-scroll">
-                        <div class="benefit-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
-                        </div>
-                        <h3>Acompañamiento en siniestros</h3>
-                        <p>Te oriento sobre cómo comunicar el siniestro a tu aseguradora y qué documentación reunir.</p>
-                    </div>
-                    <div class="benefit-item animate-on-scroll">
-                        <div class="benefit-icon">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        </div>
-                        <h3>Intermediación con compañías aseguradoras</h3>
-                        <p>Intermedio con Mercantil Andina y Rivadavia Seguros.</p>
-                    </div>
-                </div>
+                <ul class="client-grid">
+                    <li>
+                        <a class="whatsapp-link client-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quisiera%20solicitar%20una%20copia%20de%20mi%20p%C3%B3liza%20o%20la%20cuponera%20de%20pago." data-whatsapp="policy" target="_blank" rel="noopener noreferrer"><svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 3h8l4 4v14H6zM14 3v5h4M9 12h6m-6 4h6"/></svg><span><strong>Solicitar póliza o cuponera de pago</strong><span class="client-description">Pedí una copia de tu póliza o la cuponera de pago.</span></span></a>
+                    </li>
+                    <li>
+                        <a class="whatsapp-link client-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quisiera%20consultar%20c%C3%B3mo%20proceder%20ante%20un%20siniestro." data-whatsapp="claim" target="_blank" rel="noopener noreferrer"><svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z"/><path d="m9 12 2 2 4-4"/></svg><span><strong>Consultar por un siniestro</strong><span class="client-description">Recibí orientación sobre cómo iniciar el trámite.</span></span></a>
+                    </li>
+                    <li>
+                        <a class="whatsapp-link client-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Tengo%20una%20consulta%20sobre%20una%20cobertura%20de%20mi%20p%C3%B3liza." data-whatsapp="coverage" target="_blank" rel="noopener noreferrer"><svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11.5a8 8 0 0 1-8 8 8 8 0 0 1-3.5-.8L4 20l1.3-4.5a8 8 0 1 1 14.7-4Z"/><path d="M9 12h6"/></svg><span><strong>Consultar sobre una cobertura</strong><span class="client-description">Planteá una duda sobre tu póliza vigente.</span></span></a>
+                    </li>
+                    <li>
+                        <a class="whatsapp-link client-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quiero%20solicitar%20una%20nueva%20cotizaci%C3%B3n%20de%20seguro.%0A%0ATipo%20de%20seguro%3A%0ALocalidad%3A" data-whatsapp="quote" target="_blank" rel="noopener noreferrer"><svg class="service-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M8 12h8m-4-4v8"/></svg><span><strong>Solicitar una nueva cotización</strong><span class="client-description">Contame qué necesitás asegurar y en qué localidad.</span></span></a>
+                    </li>
+                </ul>
             </div>
         </section>
 
-        <section class="cta-intermediate-section">
-            <div class="container cta-intermediate-content animate-on-scroll">
-                <h2>¿Querés consultar por una cobertura?</h2>
-                <p>Escribime por WhatsApp y te oriento sobre las opciones para tu caso.</p>
-                <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." class="btn btn-whatsapp whatsapp-link">Hablar con un asesor</a>
-            </div>
-        </section>
-
-        <section id="faq" class="faq">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Preguntas Frecuentes</h2>
-                    <p class="section-subtitle">Consultas sobre cotización, gestión y documentación.</p>
-                </div>
+        <section class="section faq" id="faq" aria-labelledby="faq-title">
+            <div class="container faq-grid">
+                <h2 id="faq-title">Preguntas frecuentes</h2>
                 <div class="faq-list">
                     <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                            <span>¿Puedo contratar el seguro desde otra provincia?</span>
-                            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-                        </button>
-                        <div class="faq-answer"><p>Podés solicitar asesoramiento desde cualquier provincia de Argentina. Consultame por las opciones disponibles en tu localidad.</p></div>
+                        <h3><button class="faq-question" type="button" id="faq-question-1" aria-expanded="true" aria-controls="faq-answer-1">¿Puedo contratar el seguro desde otra provincia?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+                        <p class="faq-answer" id="faq-answer-1">Podés solicitar asesoramiento desde cualquier provincia de Argentina. Consultame por las opciones disponibles en tu localidad.</p>
                     </div>
                     <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                            <span>¿Puedo hacer la gestión a distancia?</span>
-                            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-                        </button>
-                        <div class="faq-answer"><p>Podés iniciar la consulta a distancia. Te indico qué pasos y documentación requiere la aseguradora para la cobertura elegida.</p></div>
+                        <h3><button class="faq-question" type="button" id="faq-question-2" aria-expanded="true" aria-controls="faq-answer-2">¿Puedo hacer la gestión a distancia?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+                        <p class="faq-answer" id="faq-answer-2">Podés iniciar la consulta a distancia. Te indico qué pasos y documentación requiere la aseguradora para la cobertura elegida.</p>
                     </div>
                     <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                            <span>¿Cómo solicito una cotización?</span>
-                            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-                        </button>
-                        <div class="faq-answer"><p>Escribime por WhatsApp e indicame qué necesitás asegurar y en qué localidad.</p></div>
+                        <h3><button class="faq-question" type="button" id="faq-question-3" aria-expanded="true" aria-controls="faq-answer-3">¿Cómo solicito una cotización?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+                        <p class="faq-answer" id="faq-answer-3">Escribime por WhatsApp e indicame el tipo de seguro y la localidad. Si es para un vehículo, tené a mano la marca, el modelo y el año. Para un comercio o una empresa, contame qué actividad realizás.</p>
                     </div>
                     <div class="faq-item">
-                        <button class="faq-question" aria-expanded="false">
-                            <span>¿Qué documentación necesito?</span>
-                            <svg class="faq-icon" xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
-                        </button>
-                        <div class="faq-answer"><p>La documentación depende del tipo de seguro y de la compañía. Te indico qué datos necesitás reunir para tu consulta.</p></div>
+                        <h3><button class="faq-question" type="button" id="faq-question-4" aria-expanded="true" aria-controls="faq-answer-4">¿Qué documentación necesito?<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></button></h3>
+                        <p class="faq-answer" id="faq-answer-4">La documentación depende del tipo de seguro y de la compañía. Te indico qué datos necesitás reunir para tu consulta.</p>
                     </div>
                 </div>
             </div>
         </section>
 
-        <section class="requirements-section">
-            <div class="container animate-on-scroll">
-                <div class="section-header">
-                    <span class="section-label">Cotización</span>
-                    <h2 class="section-title">¿Qué necesitás para cotizar?</h2>
-                    <p class="section-subtitle">Tené a mano el tipo de seguro, la localidad, los datos del vehículo o la actividad y tus datos de contacto.</p>
+        <section class="section contact" id="contacto" aria-labelledby="contact-title">
+            <div class="container contact-grid">
+                <div>
+                    <h2 id="contact-title">Contacto</h2>
+                    <p>Atención personalizada en todo el país, desde Bowen, Mendoza.</p>
+                    <a class="whatsapp-link button button-primary" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quisiera%20hacerte%20una%20consulta%20sobre%20seguros." data-whatsapp="contact" target="_blank" rel="noopener noreferrer">Escribime por WhatsApp</a>
                 </div>
-                <div class="requirements-grid">
-                    <div class="requirement-card">
-                        <div class="requirement-icon" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                        </div>
-                        <h3>Tipo de seguro</h3>
-                        <p>Definir si buscás cobertura para autos, ART, comercio, taller, contratistas, etc.</p>
-                    </div>
-                    <div class="requirement-card">
-                        <div class="requirement-icon" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                        </div>
-                        <h3>Localidad</h3>
-                        <p>Indicá dónde residís o dónde se realiza la actividad.</p>
-                    </div>
-                    <div class="requirement-card">
-                        <div class="requirement-icon" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="1" y="3" width="15" height="13"/><polygon points="16 8 20 8 23 11 23 16 16 16 16 8"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg>
-                        </div>
-                        <h3>Vehículo o actividad</h3>
-                        <p>Tener listos los detalles del rodado (marca, modelo, año) o de las tareas a cubrir.</p>
-                    </div>
-                    <div class="requirement-card">
-                        <div class="requirement-icon" aria-hidden="true">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
-                        </div>
-                        <h3>Datos de contacto</h3>
-                        <p>Nombre, teléfono y un correo electrónico para enviarte la propuesta formal.</p>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <section id="contacto" class="contact">
-            <div class="container">
-                <div class="section-header">
-                    <h2 class="section-title">Contacto</h2>
-                    <p class="section-subtitle">Atención personalizada desde Bowen, Mendoza, para todo el país.</p>
-                </div>
-                <div class="contact-grid">
-                    <div class="contact-info">
-                        <div class="contact-item">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
-                            <div>
-                                <h4>Asesor</h4>
-                                <p>Adrián Martínez</p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                            <div>
-                                <h4>WhatsApp</h4>
-                                <p><a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." class="whatsapp-link">+54 9 2625 523009</a></p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
-                            <div>
-                                <h4>Email</h4>
-                                <p><a href="mailto:omartinezalcaraz@yahoo.com.ar">omartinezalcaraz@yahoo.com.ar</a></p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
-                            <div>
-                                <h4>Oficina</h4>
-                                <p>25 de Mayo 454, Bowen, Mendoza, Argentina</p>
-                            </div>
-                        </div>
-                    </div>
-                    <div class="contact-cta">
-                        <h3>¿Preferís hablar directo?</h3>
-                        <p>Escribime por WhatsApp para pedir asesoramiento o solicitar una cotización.</p>
-                        <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." class="btn btn-whatsapp btn-large whatsapp-link" target="_blank">
-                            Cotizar por WhatsApp Ahora
-                        </a>
-                    </div>
-                </div>
+                <address>
+                    <dl class="contact-details">
+                        <div><dt>WhatsApp</dt><dd><a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quisiera%20hacerte%20una%20consulta%20sobre%20seguros." data-whatsapp="contact" target="_blank" rel="noopener noreferrer">+54 9 2625 523009</a></dd></div>
+                        <div><dt>Correo electrónico</dt><dd><a class="text-link" href="mailto:omartinezalcaraz@yahoo.com.ar">omartinezalcaraz@yahoo.com.ar</a></dd></div>
+                        <div><dt>Oficina</dt><dd>25 de Mayo 454, Bowen, Mendoza, Argentina</dd></div>
+                    </dl>
+                </address>
             </div>
         </section>
     </main>
 
-    <footer class="footer">
+    <footer class="site-footer">
         <div class="container">
             <div class="footer-grid">
-                <div class="footer-brand">
-                    <h3>Adrián Martínez</h3>
-                    <p>Productor Asesor de Seguros</p>
-                    <p>Matrícula SSN N.° 100302</p>
-                    <p class="footer-legal">El Productor Asesor de Seguros actúa como intermediario entre el asegurado y las compañías aseguradoras autorizadas.</p>
-                    <p>«Donde vayas, allí estaremos»</p>
+                <div class="footer-identity">
+                    <a href="#inicio"><img src="assets/branding/logo-horizontal-blanco.svg" width="628" height="144" alt="Adrián Martínez — Productor Asesor de Seguros"></a>
+                    <p>Matrícula SSN N.º 100302</p>
                 </div>
-                <div class="footer-nav">
-                    <h4>Navegación</h4>
-                    <ul>
+                <nav aria-label="Navegación secundaria">
+                    <ul class="footer-links">
                         <li><a href="#inicio">Inicio</a></li>
                         <li><a href="#coberturas">Coberturas</a></li>
-                        <li><a href="#beneficios">Beneficios</a></li>
-                        <li><a href="#faq">Preguntas Frecuentes</a></li>
+                        <li><a href="#sobre-mi">Sobre mí</a></li>
+                        <li><a href="#clientes">Clientes</a></li>
                         <li><a href="#contacto">Contacto</a></li>
+                        <li><a href="#faq">Preguntas frecuentes</a></li>
                     </ul>
-                </div>
-                <div class="footer-contact">
-                    <h4>Contacto</h4>
-                    <p>WhatsApp: +54 9 2625 523009</p>
-                    <p>Email: omartinezalcaraz@yahoo.com.ar</p>
-                    <button onclick="window.scrollTo({top: 0, behavior: 'smooth'})">Volver arriba</button>
-                </div>
+                </nav>
+                <address>
+                    <a class="whatsapp-link text-link" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quisiera%20hacerte%20una%20consulta%20sobre%20seguros." data-whatsapp="contact" target="_blank" rel="noopener noreferrer">+54 9 2625 523009</a>
+                    <a class="text-link" href="mailto:omartinezalcaraz@yahoo.com.ar">omartinezalcaraz@yahoo.com.ar</a>
+                    <p>25 de Mayo 454, Bowen, Mendoza, Argentina</p>
+                </address>
             </div>
             <div class="footer-bottom">
-                <p>Adrián Martínez — Productor Asesor de Seguros · Matrícula SSN N.° 100302 · © 2026. Todos los derechos reservados.</p>
+                <p>El Productor Asesor de Seguros actúa como intermediario entre el asegurado y las compañías aseguradoras autorizadas.</p>
+                <a href="#inicio">Volver arriba</a>
             </div>
         </div>
     </footer>
-
-    <a href="https://wa.me/5492625523009?text=Hola%2C%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20de%20seguro." class="whatsapp-float whatsapp-link" target="_blank" aria-label="Cotizar por WhatsApp">
-        <svg xmlns="http://www.w3.org/2000/svg" width="32" height="32" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.031-.967-.273-.099-.472-.149-.67.149-.197.298-.767.966-.94 1.166-.173.199-.347.223-.644.074-.298-.149-1.258-.463-2.399-1.479-.884-.79-1.48-1.771-1.653-2.07-.173-.298-.019-.459.13-.607.133-.133.297-.347.446-.521.149-.174.198-.298.298-.471.099-.174.05-.323-.025-.471-.074-.149-.67-1.616-.931-2.205-.24-.553-.482-.478-.67-.484-.173-.006-.372-.012-.571-.012-.197 0-.52.074-.794.372-.273.298-1.043 1.016-1.043 2.481 0 1.465 1.07 2.883 1.22 3.079.149.198 2.105 3.21 5.104 4.503.71.306 1.264.491 1.696.625.712.223 1.358.193 1.869.117.571-.084 1.758-.718 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.273-.198-.571-.347m-5.625-10.94c-2.385 0-4.562.805-6.29 2.15a10.01 10.01 0 0 0-2.988 7.232 10.029 10.029 0 0 0 2.28 6.351L2.7 21.799l1.83-4.857A10.053 10.053 0 0 0 12.002 22c5.522 0 10-4.478 10-10s-4.478-10-10-10h.001z"/></svg>
-    </a>
-
-    <script src="js/script.js"></script>
+    <a class="whatsapp-link whatsapp-float" href="https://wa.me/5492625523009?text=Hola%2C%20Adri%C3%A1n.%20Quisiera%20hacerte%20una%20consulta%20sobre%20seguros." data-whatsapp="contact" target="_blank" rel="noopener noreferrer" aria-label="Contactar por WhatsApp"><svg aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="25" height="25" viewBox="0 0 24 24" fill="currentColor" stroke="none"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.031-.967-.273-.099-.472-.149-.67.149-.197.298-.767.966-.94 1.166-.173.199-.347.223-.644.074-.298-.149-1.258-.463-2.399-1.479-.884-.79-1.48-1.771-1.653-2.07-.173-.298-.019-.459.13-.607.133-.133.297-.347.446-.521.149-.174.198-.298.298-.471.099-.174.05-.323-.025-.471-.074-.149-.67-1.616-.931-2.205-.24-.553-.482-.478-.67-.484-.173-.006-.372-.012-.571-.012-.197 0-.52.074-.794.372-.273.298-1.043 1.016-1.043 2.481 0 1.465 1.07 2.883 1.22 3.079.149.198 2.105 3.21 5.104 4.503.71.306 1.264.491 1.696.625.712.223 1.358.193 1.869.117.571-.084 1.758-.718 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.273-.198-.571-.347m-5.625-10.94c-2.385 0-4.562.805-6.29 2.15a10.01 10.01 0 0 0-2.988 7.232 10.029 10.029 0 0 0 2.28 6.351L2.7 21.799l1.83-4.857A10.053 10.053 0 0 0 12.002 22c5.522 0 10-4.478 10-10s-4.478-10-10-10h.001z"/></svg></a>
+    <script src="js/script.js" defer></script>
 </body>
 </html>
