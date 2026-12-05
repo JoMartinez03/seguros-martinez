@@ -10,11 +10,7 @@ const WHATSAPP_MESSAGES = {
 
 document.querySelectorAll('[data-whatsapp]').forEach(link => {
     const message = WHATSAPP_MESSAGES[link.dataset.whatsapp];
-    const text = link.dataset.coverage
-        ? message.replace('Tipo de seguro:', `Tipo de seguro: ${link.dataset.coverage}`)
-        : message;
-
-    link.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(text)}`;
+    link.href = `https://wa.me/${WHATSAPP_PHONE}?text=${encodeURIComponent(message)}`;
 });
 
 const toggle = document.getElementById('nav-toggle');

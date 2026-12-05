@@ -440,3 +440,42 @@ p { color: var(--muted); }
 @media (max-width: 40rem) {
     #hero-3d-canvas { aspect-ratio: 1.06; }
 }
+
+.coverage-card .card-art img {
+    width: 100%;
+    height: 9.7rem;
+    object-fit: contain;
+    mask-image: none;
+}
+
+.coverage-catalog {
+    margin-top: 1.5rem;
+    padding: 1.25rem;
+    border: 1px solid var(--warm-line);
+    border-radius: var(--radius);
+    background: var(--ivory);
+}
+.coverage-catalog > p { margin: .4rem 0 .75rem; }
+.coverage-catalog summary {
+    width: fit-content;
+    min-height: 2.75rem;
+    padding-block: .5rem;
+    cursor: pointer;
+    font-weight: 600;
+}
+.coverage-catalog details[open] .catalog-body {
+    padding-top: .65rem;
+    border-top: 1px solid var(--warm-line);
+}
+.catalog-groups {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+.catalog-groups h4 { margin: 0 0 .35rem; }
+.catalog-groups ul { list-style: disc; padding-inline-start: 1.2rem; }
+@media (prefers-reduced-motion: no-preference) {
+    .coverage-catalog details[open] .catalog-body { animation: catalog-reveal 200ms ease-out; }
+    @keyframes catalog-reveal { from { opacity: 0; transform: translateY(-.25rem); } }
+}
