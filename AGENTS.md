@@ -41,9 +41,9 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 - `assets/branding/logo-horizontal.svg` para fondo claro y `assets/branding/logo-horizontal-blanco.svg` para fondo oscuro. Incluyen nombre y denominación.
 - `assets/branding/monograma-am.svg` en azul marino y `assets/branding/monograma-am-blanco.svg` en blanco.
 - `assets/branding/favicon.svg` y `assets/branding/perfil-whatsapp.svg` con fondo azul marino.
-- `assets/images/` queda reservada para futuras fotografías aprobadas.
+- `assets/photos/adrian-martinez.jpg` es el retrato aprobado de Adrián Martínez, integrado en Sobre mí. Mantener el JPEG original, su proporción y la ruta exacta en minúsculas.
 - `assets/illustrations/coverages/` contiene los ocho WebP activos de las tarjetas y las ilustraciones anteriores, que se conservan. `assets/illustrations/clients/` aporta los cuatro WebP para las gestiones de clientes. Cada imagen conserva sus proporciones, reserva espacio y carga de forma diferida.
-- `assets/illustrations/decorative/am-3d-hero.webp` es el respaldo de la escena 3D del inicio cuando WebGL o los módulos no están disponibles. `fondo-azul.webp` y `fondo-textura.webp` aportan texturas a Trayectoria y Sobre mí, respectivamente. Mantener los logos oficiales en la navegación y el pie. El espacio de Sobre mí admite un retrato real aprobado.
+- `assets/illustrations/decorative/am-3d-hero.webp` es el respaldo de la escena 3D del inicio cuando WebGL o los módulos no están disponibles. `fondo-azul.webp` y `fondo-textura.webp` aportan texturas a Trayectoria y Sobre mí, respectivamente. Mantener los logos oficiales en la navegación y el pie.
 - Usar luz ambiental cálida, texturas suaves, relieve y acentos dorados discretos. Respetar `prefers-reduced-motion` y mantener enlaces, contenido y respuestas del acordeón disponibles sin JavaScript.
 
 
@@ -64,4 +64,3 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 
 - Confirmar el dominio definitivo y completar la URL canónica, `og:url` y la URL del sitio o página en JSON-LD si se incorpora. El dominio `www.tudominio.com.ar` permanece como referencia provisional en `sitemap.xml`. Reemplazarlo, revisar `lastmod` y volver a anunciar el sitemap en `robots.txt` con la URL definitiva.
 - Definir la imagen institucional para vistas previas. La ruta provisional `/img/og-image.jpg` se retiró de los metadatos. Cuando se apruebe el recurso, agregar `og:image` y `twitter:image` con URLs absolutas y evaluar la tarjeta `summary_large_image`.
-- Incorporar el retrato real aprobado en Sobre mí.

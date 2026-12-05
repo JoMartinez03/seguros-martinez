@@ -105,8 +105,6 @@ p { color: var(--muted); }
 .portrait { position: relative; display: grid; place-items: center; isolation: isolate; }
 .portrait::before { content: ""; position: absolute; inset: clamp(.75rem, 2vw, 1.45rem); border: 1px solid var(--warm-line); z-index: -1; }
 .portrait img { width: 39%; }
-.portrait-about { aspect-ratio: 5 / 4; background: var(--ivory); }
-.portrait .portrait-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 
 .track-record { color: var(--white); background: var(--navy); }
 .record-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); padding-block: clamp(1.65rem, 4vw, 2.7rem); }
@@ -245,7 +243,6 @@ p { color: var(--muted); }
 .hero {
     background: radial-gradient(ellipse at 76% 42%, #efe1c9 0%, transparent 55%), var(--ivory);
 }
-.portrait .portrait-photo { border-radius: inherit; }
 
 .track-record {
     background:
@@ -327,13 +324,18 @@ p { color: var(--muted); }
 
 .about { background: radial-gradient(ellipse at 15% 45%, #eee1cc, transparent 56%), var(--ivory); }
 .portrait-about {
-    overflow: hidden;
-    border: 1px solid var(--warm-line);
+    padding: clamp(.4rem, 1vw, .65rem);
+    border: 1px solid rgb(185 154 87 / 60%);
     border-radius: var(--radius);
     background: radial-gradient(ellipse at 50% 35%, #fffaf0, #e8dac2);
     box-shadow: var(--soft-shadow);
 }
-.portrait-about::before { border-color: rgb(185 154 87 / 60%); }
+.portrait-about::before { content: none; }
+.portrait-about .portrait-photo {
+    width: 100%;
+    height: auto;
+    border-radius: calc(var(--radius) - .25rem);
+}
 .about-copy .button { margin-top: 1.25rem; }
 
 .clients { background: linear-gradient(145deg, #f1f5f9, #faf7f0); }
