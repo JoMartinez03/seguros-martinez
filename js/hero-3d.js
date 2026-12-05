@@ -2,8 +2,6 @@ import * as THREE from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 
-const host = document.getElementById('hero-3d-canvas');
-const hero = document.getElementById('inicio');
 const sphereRadius = 1.2;
 const floatSeconds = 4;
 const floatPixels = 11;
@@ -71,28 +69,86 @@ function makeShadow() {
     return shadow;
 }
 
-async function mountScene() {
-    const renderer = new THREE.WebGLRenderer({ alpha: true, antialias: true });
+export async function mountScene(host) {
+    const canvas = document.createElement('canvas');
+    const attributes = { alpha: true, antialias: true };
+    const context = canvas.getContext('webgl2', attributes);
+    if (!context) return;
+
+    const scene = new THREE.Scene();
+    const listeners = new AbortController();
+    const { signal } = listeners;
+    let renderer;
+    let environment;
+    let logoGeometry;
+    let resizeObserver;
+    let visibilityObserver;
+    let lossTimeout;
     let frame = 0;
     let contextLost = false;
+    let disposed = false;
 
-    try {
-        const scene = new THREE.Scene();
-        const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 30);
-        let environment;
-        function lightEnvironment() {
-            environment?.dispose();
-            const room = new RoomEnvironment();
-            const pmrem = new THREE.PMREMGenerator(renderer);
+    function stop() {
+        cancelAnimationFrame(frame);
+        frame = 0;
+    }
+
+    function dispose() {
+        if (disposed) return;
+        disposed = true;
+        stop();
+        clearTimeout(lossTimeout);
+        listeners.abort();
+        resizeObserver?.disconnect();
+        visibilityObserver?.disconnect();
+
+        const resources = new Set();
+        if (logoGeometry) resources.add(logoGeometry);
+        scene.traverse(object => {
+            if (!object.isMesh) return;
+            resources.add(object.geometry);
+            resources.add(object.material);
+            if (object.material.map) resources.add(object.material.map);
+        });
+        resources.forEach(resource => resource.dispose());
+        scene.environment = null;
+        environment?.dispose();
+        renderer?.dispose();
+        context.getExtension('WEBGL_lose_context')?.loseContext();
+        canvas.remove();
+        host.classList.remove('is-rendered');
+    }
+
+    function lightEnvironment() {
+        environment?.dispose();
+        const room = new RoomEnvironment();
+        const pmrem = new THREE.PMREMGenerator(renderer);
+        try {
             environment = pmrem.fromScene(room, 0.04);
             scene.environment = environment.texture;
+        } finally {
             pmrem.dispose();
             room.dispose();
         }
+    }
+
+    window.addEventListener('pagehide', event => {
+        if (event.persisted) stop();
+        else dispose();
+    }, { signal });
+
+    try {
+        const geometry = await loadMonogram();
+        if (disposed) {
+            geometry.dispose();
+            return;
+        }
+        logoGeometry = geometry;
+        renderer = new THREE.WebGLRenderer({ canvas, context, ...attributes });
+        const camera = new THREE.PerspectiveCamera(33, 1, 0.1, 30);
         lightEnvironment();
         renderer.setClearColor(0xF8F7F3, 0);
         renderer.toneMapping = THREE.ACESFilmicToneMapping;
-        renderer.transmissionResolutionScale = 0.85;
 
         const gold = new THREE.MeshStandardMaterial({
             color: 0xC5A059, metalness: 0.78, roughness: 0.24,
@@ -107,7 +163,7 @@ async function mountScene() {
         );
         // El núcleo es menos profundo para dejar el monograma dentro del cristal.
         core.scale.z = 0.54;
-        const logo = new THREE.Mesh(await loadMonogram(), gold);
+        const logo = new THREE.Mesh(logoGeometry, gold);
         logo.position.z = 0.62;
         const inner = new THREE.Group();
         inner.add(core, logo);
@@ -175,16 +231,15 @@ async function mountScene() {
         }
 
         function syncPlayback() {
-            if (frame) cancelAnimationFrame(frame);
-            frame = 0;
+            stop();
             previousTime = undefined;
-            if (contextLost) return;
+            if (disposed || contextLost || document.hidden) return;
             if (reducedMotion.matches) {
                 piece.rotation.set(0, 0, 0);
                 pointer.set(0, 0);
                 time = 0;
                 renderPose(0);
-            } else if (visible && !document.hidden) {
+            } else if (visible) {
                 frame = requestAnimationFrame(animate);
             }
         }
@@ -200,7 +255,9 @@ async function mountScene() {
             camera.position.set(0, 0.15 + distance * Math.sin(0.12), distance * Math.cos(0.12));
             camera.lookAt(0, -0.15, 0);
             camera.updateProjectionMatrix();
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+            const constrained = width <= 360 || navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4;
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, constrained ? 1.25 : 2));
+            renderer.transmissionResolutionScale = constrained ? 0.65 : 0.85;
             renderer.setSize(width, height, false);
             renderPose(reducedMotion.matches ? 0 : time);
         }
@@ -210,39 +267,51 @@ async function mountScene() {
             const bounds = host.getBoundingClientRect();
             pointer.set(2 * (event.clientX - bounds.left) / bounds.width - 1,
                 1 - 2 * (event.clientY - bounds.top) / bounds.height).clampLength(0, 1);
-        });
-        host.addEventListener('pointerleave', () => pointer.set(0, 0));
-        const canvas = renderer.domElement;
+        }, { signal });
+        host.addEventListener('pointerleave', () => pointer.set(0, 0), { signal });
         canvas.addEventListener('webglcontextlost', event => {
             event.preventDefault();
             contextLost = true;
             host.classList.remove('is-rendered');
             syncPlayback();
-        });
+            lossTimeout = setTimeout(dispose, 8000);
+        }, { signal });
         canvas.addEventListener('webglcontextrestored', () => {
-            lightEnvironment();
+            clearTimeout(lossTimeout);
             contextLost = false;
-            resize();
-            host.classList.add('is-rendered');
-            syncPlayback();
-        });
+            try {
+                lightEnvironment();
+                resize();
+                host.classList.add('is-rendered');
+                syncPlayback();
+            } catch (error) {
+                dispose();
+                console.warn('No se pudo restaurar la escena 3D.', error);
+            }
+        }, { signal });
 
         resize();
+        if (context.isContextLost()) {
+            dispose();
+            return;
+        }
         host.append(canvas);
         host.classList.add('is-rendered');
-        new ResizeObserver(resize).observe(host);
-        new IntersectionObserver(([entry]) => {
+
+        resizeObserver = new ResizeObserver(resize);
+        resizeObserver.observe(host);
+        visibilityObserver = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;
             syncPlayback();
-        }).observe(hero);
-        reducedMotion.addEventListener('change', syncPlayback);
-        document.addEventListener('visibilitychange', syncPlayback);
+        });
+        visibilityObserver.observe(host);
+        reducedMotion.addEventListener('change', syncPlayback, { signal });
+        document.addEventListener('visibilitychange', syncPlayback, { signal });
+        window.addEventListener('pageshow', event => {
+            if (event.persisted) syncPlayback();
+        }, { signal });
     } catch (error) {
-        renderer.dispose();
+        dispose();
         throw error;
     }
-}
-
-if (host && hero) {
-    mountScene().catch(error => console.warn('Escena 3D no disponible. Se muestra la ilustración del inicio.', error));
 }

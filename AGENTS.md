@@ -46,12 +46,17 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 ## Desarrollo
 
 - El sitio es estático. El contenido y los metadatos están en `index.html`, los estilos en `css/style.css` y las interacciones en `js/script.js`.
-- Mantener HTML, CSS y JavaScript sin migrar a otro framework. La escena del inicio usa Three.js 0.170.0 mediante un importmap de jsDelivr y el módulo `js/hero-3d.js`. Escribir contenido en español de Argentina y guardar los archivos en UTF-8.
+- Mantener HTML, CSS y JavaScript sin migrar a otro framework. La escena del inicio usa Three.js 0.170.0 mediante un importmap local en `vendor/three/` (MIT). El módulo `js/hero-bootstrap.js` carga `js/hero-3d.js` después del primer pintado y cuando el área de la esfera es visible. Escribir contenido en español de Argentina y guardar los archivos en UTF-8.
 - Revisar `git status` y `git diff` antes de editar. Preservar los cambios ajenos compatibles y evitar operaciones destructivas de Git.
 - Preservar las funciones existentes, incluidos el menú móvil, las anclas, el acordeón de preguntas frecuentes y las llamadas a la acción por WhatsApp. Mantener los destinos de WhatsApp coherentes en HTML y JavaScript.
+- Servir Inter v20 (peso variable 400–600) y Playfair Display v40 (500 normal y cursiva) desde `assets/fonts/` con los avisos SIL OFL. Los números de versión identifican las revisiones de Google Fonts de los WOFF2 latinos.
+- Mantener las dimensiones del Hero y el WebP visible hasta el primer render. La escena se pausa fuera del área visible y con la pestaña oculta, y libera observadores, eventos y recursos en fallos permanentes o al salir de la página.
+- Mantener el estado inicial del menú móvil antes del primer pintado. Sin JavaScript, conservar la navegación abierta y las preguntas frecuentes como encabezados con respuestas visibles.
 - Revisar la sintaxis, los enlaces y los metadatos después de editar. Los commits, pushes y despliegues requieren autorización explícita.
 
 ## Pendientes antes del despliegue
+
+- Configurar Brotli o gzip para HTML, CSS, SVG y JavaScript, y caché para los recursos locales versionados. Verificar esas cabeceras en el hosting definitivo.
 
 - Confirmar el dominio definitivo y completar la URL canónica, `og:url` y la URL del sitio o página en JSON-LD si se incorpora. El dominio `www.tudominio.com.ar` permanece como referencia provisional en `sitemap.xml`. Reemplazarlo, revisar `lastmod` y volver a anunciar el sitemap en `robots.txt` con la URL definitiva.
 - Definir la imagen institucional para vistas previas. La ruta provisional `/img/og-image.jpg` se retiró de los metadatos. Cuando se apruebe el recurso, agregar `og:image` y `twitter:image` con URLs absolutas y evaluar la tarjeta `summary_large_image`.

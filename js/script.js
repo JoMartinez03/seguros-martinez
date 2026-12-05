@@ -35,6 +35,7 @@ function syncMenu() {
 }
 
 syncMenu();
+nav.classList.add('is-ready');
 mobile.addEventListener('change', syncMenu);
 toggle.addEventListener('click', () => {
     setMenu(toggle.getAttribute('aria-expanded') === 'false');
@@ -62,7 +63,17 @@ document.querySelector('.site-header').addEventListener('keydown', event => {
     }
 });
 
-const questions = document.querySelectorAll('.faq-question');
+const questions = Array.from(document.querySelectorAll('.faq-label'), label => {
+    const answer = label.closest('.faq-item').querySelector('.faq-answer');
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.id = answer.id.replace('answer', 'question');
+    button.className = 'faq-question';
+    button.setAttribute('aria-controls', answer.id);
+    button.append(...label.childNodes);
+    label.replaceWith(button);
+    return button;
+});
 
 function setAnswer(question, open) {
     question.setAttribute('aria-expanded', String(open));
