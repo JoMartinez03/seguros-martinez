@@ -207,7 +207,14 @@ export async function mountScene(host) {
         let visible = false;
         let time = 0;
         let previousTime;
+        let nextRender;
+        let renderInterval = 1000 / 60;
+        let constrained = false;
+        let slowFrames = 0;
         let floatHeight = 0;
+        let viewportWidth = 0;
+        let viewportHeight = 0;
+        let pixelRatio = 0;
 
         function renderPose(t) {
             const bob = Math.sin(t * fullTurn / floatSeconds);
@@ -222,31 +229,55 @@ export async function mountScene(host) {
 
         function animate(now) {
             frame = 0;
-            if (previousTime !== undefined) time += (now - previousTime) / 1000;
-            previousTime = now;
-            piece.rotation.x = THREE.MathUtils.lerp(piece.rotation.x, -pointer.y * pointerLimit, 0.05);
-            piece.rotation.y = THREE.MathUtils.lerp(piece.rotation.y, pointer.x * pointerLimit, 0.05);
-            renderPose(time);
+            if (nextRender === undefined || now + 0.5 >= nextRender) {
+                const elapsed = previousTime === undefined ? 0 : (now - previousTime) / 1000;
+                time += elapsed;
+                previousTime = now;
+                const smoothing = 1 - Math.pow(0.95, elapsed * 60);
+                piece.rotation.x = THREE.MathUtils.lerp(piece.rotation.x, -pointer.y * pointerLimit, smoothing);
+                piece.rotation.y = THREE.MathUtils.lerp(piece.rotation.y, pointer.x * pointerLimit, smoothing);
+
+                const started = performance.now();
+                renderPose(time);
+                slowFrames = performance.now() - started > 20 ? slowFrames + 1 : 0;
+                if (slowFrames >= 6) renderInterval = 1000 / 30;
+
+                // Conservar el tiempo del movimiento y evitar compensar cuadros perdidos en ráfaga.
+                nextRender = Math.max(now, (nextRender ?? now) + renderInterval);
+            }
             frame = requestAnimationFrame(animate);
         }
 
         function syncPlayback() {
             stop();
             previousTime = undefined;
+            nextRender = undefined;
             if (disposed || contextLost || document.hidden) return;
             if (reducedMotion.matches) {
+                const needsReset = time !== 0 || piece.rotation.x !== 0 || piece.rotation.y !== 0;
                 piece.rotation.set(0, 0, 0);
                 pointer.set(0, 0);
                 time = 0;
-                renderPose(0);
+                if (needsReset) renderPose(0);
             } else if (visible) {
                 frame = requestAnimationFrame(animate);
             }
         }
 
-        function resize() {
+        function resize(force = false) {
             const { width, height } = host.getBoundingClientRect();
             if (!width || !height || contextLost) return;
+            const limited = width <= 360 || navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4;
+            const ratio = Math.min(window.devicePixelRatio || 1, limited ? 1.25 : 2);
+            if (!force && width === viewportWidth && height === viewportHeight && ratio === pixelRatio) return;
+            viewportWidth = width;
+            viewportHeight = height;
+            pixelRatio = ratio;
+            if (force || limited !== constrained) {
+                constrained = limited;
+                renderInterval = 1000 / (constrained ? 30 : 60);
+                slowFrames = 0;
+            }
             camera.aspect = width / height;
             const diameter = Math.min(width * 0.92, height * 0.85, 480);
             const focalLength = height / (2 * Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));
@@ -255,10 +286,8 @@ export async function mountScene(host) {
             camera.position.set(0, 0.15 + distance * Math.sin(0.12), distance * Math.cos(0.12));
             camera.lookAt(0, -0.15, 0);
             camera.updateProjectionMatrix();
-            const constrained = width <= 360 || navigator.deviceMemory <= 4 || navigator.hardwareConcurrency <= 4;
-            renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, constrained ? 1.25 : 2));
-            renderer.transmissionResolutionScale = constrained ? 0.65 : 0.85;
-            renderer.setSize(width, height, false);
+            renderer.transmissionResolutionScale = constrained ? 0.5 : 0.85;
+            renderer.setDrawingBufferSize(width, height, pixelRatio);
             renderPose(reducedMotion.matches ? 0 : time);
         }
 
@@ -281,7 +310,7 @@ export async function mountScene(host) {
             contextLost = false;
             try {
                 lightEnvironment();
-                resize();
+                resize(true);
                 host.classList.add('is-rendered');
                 syncPlayback();
             } catch (error) {
@@ -298,7 +327,7 @@ export async function mountScene(host) {
         host.append(canvas);
         host.classList.add('is-rendered');
 
-        resizeObserver = new ResizeObserver(resize);
+        resizeObserver = new ResizeObserver(() => resize());
         resizeObserver.observe(host);
         visibilityObserver = new IntersectionObserver(([entry]) => {
             visible = entry.isIntersecting;

@@ -55,6 +55,7 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 - Preservar las funciones existentes, incluidos el menú móvil, las anclas, el acordeón de preguntas frecuentes y las llamadas a la acción por WhatsApp. Mantener los destinos de WhatsApp coherentes en HTML y JavaScript.
 - Servir Inter v20 (peso variable 400–600) y Playfair Display v40 (500 normal y cursiva) desde `assets/fonts/` con los avisos SIL OFL. Los números de versión identifican las revisiones de Google Fonts de los WOFF2 latinos.
 - Mantener las dimensiones del Hero y el WebP visible hasta el primer render. La escena se pausa fuera del área visible y con la pestaña oculta, y libera observadores, eventos y recursos en fallos permanentes o al salir de la página.
+- Limitar el render del Hero a 30 FPS en dispositivos limitados o ante un coste sostenido por cuadro. Usar el tiempo transcurrido para conservar el ritmo de las animaciones y evitar reasignar el búfer cuando sus dimensiones no cambian.
 - Mantener el estado inicial del menú móvil antes del primer pintado. Sin JavaScript, conservar la navegación abierta y las preguntas frecuentes como encabezados con respuestas visibles.
 - Revisar la sintaxis, los enlaces y los metadatos después de editar. Los commits, pushes y despliegues requieren autorización explícita.
 
