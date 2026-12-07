@@ -58,9 +58,11 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 - Mantener el estado inicial del menú móvil antes del primer pintado. Sin JavaScript, conservar la navegación abierta y las preguntas frecuentes como encabezados con respuestas visibles.
 - Revisar la sintaxis, los enlaces y los metadatos después de editar. Los commits, pushes y despliegues requieren autorización explícita.
 
+## Producción y SEO
+
+- URL oficial provisional en Vercel: `https://adrianmartinez.vercel.app/`. Mantener la URL canónica, Open Graph, JSON-LD, sitemap y robots.txt alineados con esa dirección hasta que se confirme el dominio propio.
+- La vista previa usa el WebP institucional existente `assets/illustrations/decorative/am-3d-hero.webp`. Verificar la vista previa en las plataformas cuando se publiquen los metadatos.
+
 ## Pendientes antes del despliegue
 
 - Configurar Brotli o gzip para HTML, CSS, SVG y JavaScript, y caché para los recursos locales versionados. Verificar esas cabeceras en el hosting definitivo.
-
-- Confirmar el dominio definitivo y completar la URL canónica, `og:url` y la URL del sitio o página en JSON-LD si se incorpora. El dominio `www.tudominio.com.ar` permanece como referencia provisional en `sitemap.xml`. Reemplazarlo, revisar `lastmod` y volver a anunciar el sitemap en `robots.txt` con la URL definitiva.
-- Definir la imagen institucional para vistas previas. La ruta provisional `/img/og-image.jpg` se retiró de los metadatos. Cuando se apruebe el recurso, agregar `og:image` y `twitter:image` con URLs absolutas y evaluar la tarjeta `summary_large_image`.

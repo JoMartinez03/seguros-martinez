@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# Agregar la URL definitiva del sitemap antes de publicar.
+Sitemap: https://adrianmartinez.vercel.app/sitemap.xml
