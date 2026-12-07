@@ -69,3 +69,25 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 
 - Configurar Brotli o gzip para HTML, CSS, SVG y JavaScript, y caché para los recursos locales versionados. Verificar esas cabeceras en el hosting definitivo.
 - El WebP de respaldo del Hero mide 328 × 174 px. Para una variante de mayor densidad, buscar un original de mayor resolución o aprobar una captura de la escena antes de sustituir el recurso.
+
+
+## Analítica y privacidad
+
+- El aviso y las preferencias también funcionan en `localhost` y `127.0.0.1`, con almacenamiento separado por origen. En desarrollo local nunca se carga el tag ni se envían eventos.
+- El flujo GA4 16500083192 («Adrián Martínez - Web institucional») se mide únicamente en `https://adrianmartinez.vercel.app` y después de la aceptación. El ID de medición se configura en `js/analytics.js`. Se carga gtag.js directamente. Mantener desactivadas las señales de Google y la personalización publicitaria.
+- Las dos opciones de consentimiento tienen igual jerarquía. El pie permite cambiar la decisión. Al rechazar o retirar, bloquear el envío, limpiar las cookies analíticas accesibles y reiniciar el documento si el tag ya se había solicitado. Mantener los enlaces y el contenido disponibles sin el tag.
+- Los 19 enlaces de WhatsApp emiten a lo sumo un evento por clic cuando el tag está listo y hay consentimiento. Usar solo las claves de la tabla de acciones, sin leer texto ni URL del enlace para construir parámetros. No activar la medición mejorada de clics salientes, búsquedas ni formularios en el flujo. Solo habilitar vistas y desplazamientos.
+- No interpretar los clics como mensajes enviados, ventas o solicitudes recibidas.
+
+| Evento | Disparador |
+| --- | --- |
+| `whatsapp_click` | Enlaces de consulta general en encabezado, inicio, contacto, datos de contacto, pie y botón flotante. |
+| `quote_request_click` | Cotización de autos y camionetas, de motocicletas o nueva cotización en Clientes. |
+| `policy_request_click` | Solicitud de póliza o cuponera en Clientes. |
+| `claim_request_click` | Acceso para consultar por un siniestro en Clientes. |
+| `customer_service_click` | Consulta sobre una cobertura vigente en Clientes. |
+| `coverage_interest` | Apertura del catálogo, consulta por otras coberturas o clic en una tarjeta cuyo mensaje pide consulta o asesoramiento. |
+
+- Los parámetros fijos son `button_location` (ubicación), `customer_type` (intención del CTA, no identidad del visitante) y `action_type` (acción). `coverage_type` solo se añade cuando la cobertura o el catálogo están identificados. La tabla de acciones en el módulo enumera los valores permitidos.
+- Antes de publicar, el titular debe aprobar `privacidad.html` y confirmar el responsable del tratamiento, el procedimiento de atención de derechos, plazos de conservación, destinatarios o encargados, transferencias internacionales si corresponden y obligaciones registrales aplicables. Verificar en GA4 la retención efectiva y la configuración del flujo y de la propiedad.
+- Tras el despliegue, probar en un perfil de navegador de prueba con Tag Assistant y GA4 DebugView. Verificar que el tag aparezca solo al aceptar, que cada acción emita un solo evento y sus parámetros permitidos, y que el rechazo o retiro impida nuevas solicitudes. Registrar los parámetros de evento como dimensiones personalizadas si se necesitan en los informes.
