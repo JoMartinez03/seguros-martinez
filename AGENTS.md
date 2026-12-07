@@ -57,6 +57,7 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 - Mantener las dimensiones del Hero y el WebP visible hasta el primer render. La escena se pausa fuera del área visible y con la pestaña oculta, y libera observadores, eventos y recursos en fallos permanentes o al salir de la página.
 - Limitar el render del Hero a 30 FPS en dispositivos limitados o ante un coste sostenido por cuadro. Usar el tiempo transcurrido para conservar el ritmo de las animaciones y evitar reasignar el búfer cuando sus dimensiones no cambian.
 - Mantener el estado inicial del menú móvil antes del primer pintado. Sin JavaScript, conservar la navegación abierta y las preguntas frecuentes como encabezados con respuestas visibles.
+- Habilitar la transición de las respuestas del acordeón desde la primera interacción para evitar animaciones de layout durante el cierre inicial.
 - Revisar la sintaxis, los enlaces y los metadatos después de editar. Los commits, pushes y despliegues requieren autorización explícita.
 
 ## Producción y SEO
@@ -67,3 +68,4 @@ Sitio institucional y tarjeta de presentación digital de Adrián Martínez, Pro
 ## Pendientes antes del despliegue
 
 - Configurar Brotli o gzip para HTML, CSS, SVG y JavaScript, y caché para los recursos locales versionados. Verificar esas cabeceras en el hosting definitivo.
+- El WebP de respaldo del Hero mide 328 × 174 px. Para una variante de mayor densidad, buscar un original de mayor resolución o aprobar una captura de la escena antes de sustituir el recurso.

@@ -356,7 +356,8 @@ p { color: var(--muted); }
 .faq-label { display: block; }
 .faq-label svg { display: none; }
 .faq-question:is(:hover, [aria-expanded="true"]) { background: var(--ivory); border-radius: inherit; }
-.faq-answer { display: grid; grid-template-rows: 1fr; transition: grid-template-rows 220ms ease; }
+.faq-answer { display: grid; grid-template-rows: 1fr; }
+.faq-list.is-interactive .faq-answer { transition: grid-template-rows 220ms ease; }
 .faq-answer > div { min-height: 0; overflow: hidden; }
 .faq-answer p { padding: 0 1rem 1rem; }
 .faq-answer[aria-hidden="true"] { grid-template-rows: 0fr; }

@@ -81,6 +81,7 @@ function setAnswer(question, open) {
 questions.forEach(question => {
     setAnswer(question, false);
     question.addEventListener('click', () => {
+        question.closest('.faq-list').classList.add('is-interactive');
         const open = question.getAttribute('aria-expanded') === 'false';
         questions.forEach(item => setAnswer(item, item === question && open));
     });
